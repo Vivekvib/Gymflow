@@ -7,7 +7,10 @@ import type { AdminSessionPayload, MemberSessionPayload } from "@/modules/auth/t
 
 /**
  * middleware.ts already blocks unauthenticated requests to /admin/* and
- * /member/* before they render. These guards exist anyway, because:
+ * /member/* before they render. Both go through verifySessionToken(role, ...)
+ * in jwt.ts, which only accepts a token signed with that role's own key AND
+ * carrying that role - a member's token is never an admin session (see there).
+ * These guards exist anyway, because:
  *   1. Server Actions can be invoked directly (not just via a page render),
  *      bypassing middleware's route matching.
  *   2. Defense in depth - a future middleware matcher typo should not be

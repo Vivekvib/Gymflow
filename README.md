@@ -387,6 +387,18 @@ door sensor (see [What's next](#whats-next)).
 - Argon2id password hashing; passwords are never logged or returned from
   any query (`select` projections are used anywhere a full row isn't needed).
 - HttpOnly, `Secure` (in production), `SameSite=Lax` session cookies.
+- **Admin and member sessions can never stand in for each other.** Each role
+  signs with its own key (derived from `SESSION_SECRET`, so there is nothing
+  extra to configure) *and* the token's `role` is checked after the signature.
+  Both gates - `middleware.ts` and the guards in `modules/auth/guards.ts` - go
+  through one function, `verifySessionToken(role, token)` in
+  `modules/auth/jwt.ts`, which has no role-less form, so a new gate cannot
+  forget to say which kind of session it wants.
+  `tests/integration/session-forgery.test.ts` copies a real member's cookie
+  into the admin cookie and tries every admin action;
+  `tests/unit/session-tokens.test.ts` checks the two protections separately.
+  Changing `SESSION_SECRET` (or deploying the change that introduced these
+  keys) signs everyone out once.
 - Every mutation is re-validated and re-authorized server-side - the
   client's role is never trusted.
 - A member session is a signed cookie, so it is re-checked against the

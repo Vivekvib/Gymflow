@@ -25,7 +25,7 @@ export async function createAdminSession(payload: AdminSessionPayload): Promise<
 
 export async function getAdminSession(): Promise<AdminSessionPayload | null> {
   const cookieStore = await cookies();
-  return verifySessionToken<AdminSessionPayload>(cookieStore.get(ADMIN_COOKIE)?.value);
+  return verifySessionToken("ADMIN", cookieStore.get(ADMIN_COOKIE)?.value);
 }
 
 export async function clearAdminSession(): Promise<void> {
@@ -43,7 +43,7 @@ export async function createMemberSession(payload: MemberSessionPayload): Promis
 
 export async function getMemberSession(): Promise<MemberSessionPayload | null> {
   const cookieStore = await cookies();
-  return verifySessionToken<MemberSessionPayload>(cookieStore.get(MEMBER_COOKIE)?.value);
+  return verifySessionToken("MEMBER", cookieStore.get(MEMBER_COOKIE)?.value);
 }
 
 export async function clearMemberSession(): Promise<void> {
