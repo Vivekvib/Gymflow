@@ -16,7 +16,11 @@ export function MeasurementsForm() {
   const [serverError, setServerError] = React.useState<string | null>(null);
   const [isPending, startTransition] = React.useTransition();
 
-  const { register, handleSubmit } = useForm<LogMeasurementsInput>({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<LogMeasurementsInput>({
     resolver: zodResolver(logMeasurementsSchema),
   });
 
@@ -48,22 +52,37 @@ export function MeasurementsForm() {
         <div>
           <Label htmlFor="waistCm">Waist (cm)</Label>
           <Input id="waistCm" type="number" step="0.1" {...register("waistCm")} />
+          {errors.waistCm ? (
+            <p className="mt-1 text-xs text-[var(--color-danger)]">{errors.waistCm.message}</p>
+          ) : null}
         </div>
         <div>
           <Label htmlFor="chestCm">Chest (cm)</Label>
           <Input id="chestCm" type="number" step="0.1" {...register("chestCm")} />
+          {errors.chestCm ? (
+            <p className="mt-1 text-xs text-[var(--color-danger)]">{errors.chestCm.message}</p>
+          ) : null}
         </div>
         <div>
           <Label htmlFor="hipCm">Hip (cm)</Label>
           <Input id="hipCm" type="number" step="0.1" {...register("hipCm")} />
+          {errors.hipCm ? (
+            <p className="mt-1 text-xs text-[var(--color-danger)]">{errors.hipCm.message}</p>
+          ) : null}
         </div>
         <div>
           <Label htmlFor="armCm">Arm (cm)</Label>
           <Input id="armCm" type="number" step="0.1" {...register("armCm")} />
+          {errors.armCm ? (
+            <p className="mt-1 text-xs text-[var(--color-danger)]">{errors.armCm.message}</p>
+          ) : null}
         </div>
         <div>
           <Label htmlFor="thighCm">Thigh (cm)</Label>
           <Input id="thighCm" type="number" step="0.1" {...register("thighCm")} />
+          {errors.thighCm ? (
+            <p className="mt-1 text-xs text-[var(--color-danger)]">{errors.thighCm.message}</p>
+          ) : null}
         </div>
       </div>
 

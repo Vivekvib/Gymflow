@@ -104,6 +104,7 @@ export function MemberForm(props: MemberFormProps) {
             <option value="FEMALE">Female</option>
             <option value="OTHER">Other</option>
           </Select>
+          <FieldError message={fieldErrors.gender?.message} />
         </div>
         <div>
           <Label htmlFor="heightCm">Height (cm)</Label>

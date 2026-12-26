@@ -52,7 +52,7 @@ export async function upsertGoal(gymId: string, memberId: string, input: GoalInp
     where: { memberId },
     update: {
       goalType: input.goalType,
-      targetWeightKg: input.targetWeightKg,
+      targetWeightKg: input.targetWeightKg ?? null, // blank on the form clears an earlier target
       targetDate,
       notes: input.notes || null,
     },
