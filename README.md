@@ -546,6 +546,19 @@ Modeled in the database, not yet wired to a page:
 - Wiring `modules/payments/providers/razorpay-provider.ts` up to a real
   checkout flow and webhook route
 
+## Not-found pages return a real 404
+
+A bad member ID (`/admin/members/nope`, `/admin/workouts/nope`) calls
+`notFound()` and answers with HTTP **404**, the same as an unknown URL. That
+only works while nothing above the page streams its shell first: a
+`loading.tsx` makes Next send the page frame (and with it a `200`) before the
+page has looked the member up, and a `notFound()` afterwards can only change
+what is drawn, not the status. So there is deliberately **no
+`src/app/loading.tsx`**. For the same reason a guard's `redirect()` is a real
+`307` rather than a `200` that redirects in the browser. If you want a loading
+state, put a `<Suspense>` around the slow part *inside* a list page (not around
+anything that can call `notFound()` or `redirect()`).
+
 ## Testing
 
 ```bash
