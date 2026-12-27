@@ -86,6 +86,9 @@ export function ProfileForm({ defaultValues }: ProfileFormProps) {
             <option value="FEMALE">Female</option>
             <option value="OTHER">Other</option>
           </Select>
+          {errors.gender ? (
+            <p className="mt-1 text-xs text-[var(--color-danger)]">{errors.gender.message}</p>
+          ) : null}
         </div>
         <div>
           <Label htmlFor="heightCm">Height (cm)</Label>

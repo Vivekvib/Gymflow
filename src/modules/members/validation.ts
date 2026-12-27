@@ -2,6 +2,7 @@ import { z } from "zod";
 import { DASHBOARD_EXPIRY_WINDOWS } from "@/config/constants";
 import { MEMBER_STATUS_FILTERS } from "@/modules/membership/state";
 import { normalizePhone, stripPhoneFormatting } from "@/lib/phone";
+import { blankAsMissing, optionalPositiveNumber } from "@/lib/zod-fields";
 
 /**
  * Accepts a number however it was typed ("98107 40347", "+91 98107-40347")
@@ -24,9 +25,9 @@ const sharedMemberFields = {
   name: z.string().trim().min(2, "Name is too short").max(120),
   phone: phoneSchema,
   email: optionalEmailSchema,
-  gender: z.enum(["MALE", "FEMALE", "OTHER"]).optional(),
+  gender: blankAsMissing(z.enum(["MALE", "FEMALE", "OTHER"])),
   dateOfBirth: z.string().trim().optional().or(z.literal("")),
-  heightCm: z.coerce.number().positive().max(300).optional(),
+  heightCm: optionalPositiveNumber(300),
   emergencyContactName: z.string().trim().max(120).optional().or(z.literal("")),
   emergencyContactPhone: z
     .union([phoneSchema, z.literal("")])

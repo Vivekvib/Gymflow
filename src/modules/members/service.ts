@@ -206,9 +206,12 @@ function buildMemberUpdateData(input: UpdateMemberInput) {
     name: input.name,
     phone: input.phone,
     email: input.email,
-    gender: input.gender,
+    // The edit form always sends every field, so a blank one means "clear it".
+    // (Prisma treats undefined as "leave as is", which would make a cleared
+    // gender or height quietly come back.)
+    gender: input.gender ?? null,
     dateOfBirth: input.dateOfBirth ? new Date(input.dateOfBirth) : null,
-    heightCm: input.heightCm,
+    heightCm: input.heightCm ?? null,
     emergencyContactName: input.emergencyContactName,
     emergencyContactPhone: input.emergencyContactPhone,
   };

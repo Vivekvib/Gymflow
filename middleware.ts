@@ -4,14 +4,14 @@ import {
   MEMBER_COOKIE,
   verifySessionToken,
 } from "@/modules/auth/jwt";
-import type { AdminSessionPayload, MemberSessionPayload } from "@/modules/auth/types";
 
 /**
  * First line of defense for /admin/* and /member/* - runs before any page
  * or layout renders, so an unauthenticated request never even reaches a
  * Server Component that queries the database. Page-level guards in
  * modules/auth/guards.ts are a second, independent layer (see the comment
- * there for why both exist).
+ * there for why both exist). Each gate asks for the session of one specific
+ * role, so a member's cookie copied into the admin cookie is just "logged out".
  */
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -23,7 +23,7 @@ export async function middleware(request: NextRequest) {
 
   if (isAdminRoute) {
     const token = request.cookies.get(ADMIN_COOKIE)?.value;
-    const session = await verifySessionToken<AdminSessionPayload>(token);
+    const session = await verifySessionToken("ADMIN", token);
 
     if (isAdminLoginPage) {
       // Already logged in - skip the login form.
@@ -38,7 +38,7 @@ export async function middleware(request: NextRequest) {
 
   if (isMemberRoute) {
     const token = request.cookies.get(MEMBER_COOKIE)?.value;
-    const session = await verifySessionToken<MemberSessionPayload>(token);
+    const session = await verifySessionToken("MEMBER", token);
 
     if (isMemberLoginPage) {
       if (session) return NextResponse.redirect(new URL("/member", request.url));
